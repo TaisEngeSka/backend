@@ -25,7 +25,7 @@ export class ProdutoController {
   }
 
   async cadastrarProduto(req: Request, res: Response) {
-    const { descricao, valor } = req.body;
+    const { descricao, valor, nome, codigoAnimal, codigoCategoria, estoque } = req.body;
 
     if (!descricao || !valor) {
       return respostaServidor(
@@ -35,16 +35,19 @@ export class ProdutoController {
       );
     }
 
+    if (valor <= 0) {
+      return respostaServidor(res, "O valor deve ser maior que zero", 400);
+    }
+
     const dados: ProdutosInterface = {
-      nomeImg: String(req.body.nomeImg) || "",
+      nome: nome,
+      codigoAnimal: codigoAnimal,
+      codigoCategoria: codigoCategoria,
+      estoque: estoque,
       descricao: String(descricao),
       valor: Number(valor),
     };
 
-    if (dados.valor <= 0) {
-      return respostaServidor(res, "O valor deve ser maior que zero", 400);
-    }
-
-    return respostaServidor(res, service.cadastrarProduto(dados), 200);
+    return respostaServidor(res, service.cadastrarProduto(dados), 200) 
   }
 }
