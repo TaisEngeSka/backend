@@ -1,9 +1,9 @@
 import { RetornoLoginInterface } from "../interfaces/RetornoLogin";
 import { IUsuario } from "../model/iUsuario";
-import { BaseRepository } from "./BaseRepository";
+import { BancoDados } from "./BancoDados";
 import { bancoDados } from "../database/pool";
 
-export class UsuarioRepository extends BaseRepository<IUsuario> {
+export class UsuarioRepository extends BancoDados<IUsuario> {
 
     async validarNomeUsuario(username: string): Promise<boolean | null> {
         return await this.executarSqlUnico(

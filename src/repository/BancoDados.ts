@@ -8,13 +8,42 @@ export interface IRepository<T> {
   deletar(id: number): Promise<boolean>;
 }
 
-export abstract class BaseRepository<T> implements IRepository<T> {
+export abstract class BancoDados<T> implements IRepository<T> {
+  protected tabela: string;
+  private id: string;
 
-  abstract buscarTodos(): Promise<T[]>;
-  abstract buscarPorId(id: number): Promise<T | null>;
+  constructor(tabela: string) {
+    this.tabela = "tb_" + tabela;
+    this.id = "id_" + tabela;
+  }
+
   abstract salvar(dados: Omit<T, "id">): Promise<T>;
   abstract atualizar(id: number, dados: Partial<Omit<T, "id">>): Promise<T | null>;
-  abstract deletar(id: number): Promise<boolean>;
+
+  async deletar(id: number): Promise<boolean> {
+    // Remove o usuário
+    const a = await this.executarSql<T>(
+      `delete from ${this.tabela} where ${this.id} = $1`,
+      [id]
+    );
+    return a.length > 0;
+  }
+
+  async buscarPorId(id: number): Promise<T | null> {
+    // Busca um usuário específico pelo ID
+    return await this.executarSqlUnico<T>(
+      `SELECT * FROM ${this.tabela} WHERE ${this.id} = $1;`,
+      [id]
+    );
+  }
+
+  async buscarTodos(): Promise<T[]> {
+    // Busca todos os usuários
+    return await this.executarSql<T>(
+      `SELECT * FROM ${this.tabela};`,
+      []
+    );
+  }
 
   protected async executarSql<R = T>(sql: string, params: unknown[] = []): Promise<R[]> {
     const { rows } = await bancoDados.query(sql, params);
@@ -28,5 +57,5 @@ export abstract class BaseRepository<T> implements IRepository<T> {
 
 }
 //async buscarUsuario(): Promise<Usuario> {
-   // consulta ao banco...}
+// consulta ao banco...}
 // Essa função é assíncrona e vai retornar um Usuario no futuro

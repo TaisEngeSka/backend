@@ -23,8 +23,7 @@ export class ProdutoService {
     }
 
     cadastrarProduto(produto: ProdutosInterface): string {
-        produtos.push(produto);
-
+       
         return "Produto cadastrado com sucesso!";
     }
 }

@@ -3,7 +3,7 @@ import { buscarUsuarioNoBD } from "../repository/AuthRepository";
 import { gerarToken } from "../jwt/jwt";
 import { UsuarioRepository } from "../repository/UsuarioRepository";
 
-const repository = new UsuarioRepository();
+const repository = new UsuarioRepository("usuario");
 
 export class UsuarioService {
     async salvar

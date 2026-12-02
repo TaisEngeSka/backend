@@ -6,7 +6,7 @@ import UsuarioRoutes from "./routes/UsuarioRoutes";
 // valida quem chama e quais métodos podem chamar a API, e quais headers podem ser enviados 
 
 const app = express();
-const PORT = process.env.PORTA ?? 3000;
+const PORT = process.env.PORTA ?? 3009;
 
 app.use(
   cors({
