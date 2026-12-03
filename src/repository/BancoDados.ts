@@ -23,7 +23,7 @@ export abstract class BancoDados<T> implements IRepository<T> {
   async deletar(id: number): Promise<boolean> {
     // Remove o usuário
     const a = await this.executarSql<T>(
-      `delete from ${this.tabela} where ${this.id} = $1`,
+      `delete from ${this.tabela} where ${this.id} = $1 returning *;`,
       [id]
     );
     return a.length > 0;

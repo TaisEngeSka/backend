@@ -4,7 +4,7 @@ import { IProduto } from "../model/IProduto";
 import { ProdutoRepository } from "../repository/ProdutoRepository";
 
 // repository e o classe q chama o banco de dados
-const repository = new ProdutoRepository();
+const repository = new ProdutoRepository("produto");
 
 
 // Service e a classe q faz logica de programacao e regra de empresa

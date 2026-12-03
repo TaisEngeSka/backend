@@ -1,11 +1,10 @@
 import { RetornoLoginInterface } from "../interfaces/RetornoLogin";
 import { IUsuario } from "../model/iUsuario";
-import { BaseRepository } from "./BaseRepository";
-import { bancoDados } from "../database/pool";
 import { ProdutosInterface } from "../interfaces/ProdutosInterface";
 import { IProduto } from "../model/IProduto";
+import { BancoDados } from "./BancoDados";
 
-export class ProdutoRepository extends BaseRepository<IUsuario> {
+export class ProdutoRepository extends BancoDados<IUsuario> {
   async validarNomeUsuario(username: string): Promise<boolean | null> {
     return await this.executarSqlUnico(
       "select 1 from tb_usuario where upper(tx_username) = upper($1);",
