@@ -1,5 +1,8 @@
 export interface ProdutosInterface {
-    nomeImg: string;
-    descricao: string;
-    valor: number;
+  codigoAnimal: number;
+  codigoCategoria: number;
+  nome: string;
+  descricao: string;
+  valor: number;
+  estoque: number;
 }

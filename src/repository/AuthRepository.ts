@@ -22,7 +22,7 @@ export async function buscarUsuarioNoBD(
 }
 
 // cadastro de um novo user no banco de dados, verificando se o username, email e telefone já existem
-export async function cadastroUserNoBancoDadoS(
+export async function cadastroUserNoBancoDados(
     nome: string,
     username: string,
     senha: string,
