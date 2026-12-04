@@ -1,44 +1,91 @@
-import { RetornoLoginInterface } from "../interfaces/RetornoLogin";
-import { buscarUsuarioNoBD } from "../repository/AuthRepository";
+import { LoginInterface } from "../interfaces/Login";
+import { CadastroInterface } from "../interfaces/Cadastro";
 import { gerarToken } from "../jwt/jwt";
+import { RetornoLoginInterface } from "../interfaces/RetornoLogin";
 import { UsuarioRepository } from "../repository/UsuarioRepository";
 
-const repository = new UsuarioRepository("usuario");
+const repository = new UsuarioRepository("tb_usuario");
 
 export class UsuarioService {
-    async salvar
-        (nome: string, username: string, senha: string, email: string, telefone: string) {
-        const existe = await repository.validarNomeUsuario(username);
 
-        if (existe) {
-            return { mensagem: "Usuário já cadastrado!" };
-        }
-        const usuario = {
-            tx_nome: nome,
-            tx_username: username,
-            tx_email: email,
-            tx_senha: senha,
-            nr_telefone: telefone
-        }
+  async login({ username, senha }: LoginInterface) {
 
-        return await repository.salvar(usuario);
+    const retorno: RetornoLoginInterface | null =
+      await repository.buscarUsuarioNoBD(username, senha);
+
+    if (retorno !== null) {
+
+      const token = gerarToken(retorno.id);
+
+      return {
+        mensagem: "Login realizado com sucesso!",
+        token: token
+      };
+    }
+    return { mensagem: "Usuário não encontrado!" };
+  }
+
+  async efetuarCadastro({
+    nome,
+    username,
+    senha,
+    email,
+    telefone,
+  }: CadastroInterface): Promise<string> {
+
+    const usuarioJaExiste = await repository.vericarSeJaExiste(username, email, telefone);
+    if (usuarioJaExiste) {
+      return "Usuário já cadastrado!";
     }
 
-
-    // falta terminar o login, fiz só até    
-    async login(username: string, senha: string) {
-
-        const retorno: RetornoLoginInterface | null = await buscarUsuarioNoBD(username, senha);
-
-        if (retorno !== null) {
-
-            const token = gerarToken(retorno.id);
-
-            return {
-                mensagem: "Login realizado com sucesso!",
-                token: token
-            };
-        }
-        return { mensagem: "Usuário não encontrado!" };
-    }
+    await repository.salvar(
+        { tx_nome: nome, tx_username: username, tx_senha: senha, 
+          tx_email: email, nr_telefone: telefone });
+    return "Cadastro realizado com sucesso!";
+  }
 }
+  /*
+  private codigoVerificacao = "123456";
+
+  esqueciSenhaPassoI(email: string): boolean {
+    const emailEncontrado = cadastros.some(
+      (cadastro) => cadastro.email === email
+    );
+
+    return emailEncontrado;
+  }
+
+  esqueciSenhaPassoII(email: string, codigoVer: string): boolean {
+    const emailEncontrado = cadastros.some(
+      (cadastro) => cadastro.email === email
+    );
+
+    const codigoValido = codigoVer === this.codigoVerificacao;
+
+    return emailEncontrado && codigoValido;
+  }
+
+  esqueciSenhaPassoIII(
+    email: string,
+    codigoVer: string,
+    novaSenha: string
+  ): boolean {
+    const codigoValido = codigoVer === this.codigoVerificacao;
+
+    if (!codigoValido) {
+      return false;
+    }
+
+    const usuarioEncontrado = cadastros.find(
+      (cadastro) => cadastro.email === email
+    );
+
+    if (!usuarioEncontrado) {
+      return false;
+    }
+
+    usuarioEncontrado.senha = novaSenha;
+
+    return true;
+  }*/
+

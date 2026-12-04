@@ -4,5 +4,5 @@ export interface IUsuario {
     tx_username: string;
     tx_email: string;
     tx_senha: string;
-    nr_telefone: string;
+    nr_telefone: number;
 }

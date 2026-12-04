@@ -5,22 +5,24 @@ import { IProduto } from "../model/IProduto";
 import { BancoDados } from "./BancoDados";
 
 export class ProdutoRepository extends BancoDados<IUsuario> {
+  constructor(tabela: string) {
+    super(tabela);
+  }
+
   async validarNomeUsuario(username: string): Promise<boolean | null> {
     return await this.executarSqlUnico(
-      "select 1 from tb_usuario where upper(tx_username) = upper($1);",
+      `select 1 from ${this.tabela} where upper(tx_username) = upper($1) returning *;`,
       [username],
     );
   }
 
   async buscarTodos(): Promise<IUsuario[]> {
-    // Busca todos os usuários
-    return await this.executarSql<IUsuario>("SELECT * FROM tb_usuario;", []);
+    return await this.executarSql<IUsuario>(`SELECT * FROM ${this.tabela};`);
   }
 
   async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario> {
-    // Insere o usuário e retorna o registro criado
     const a = await this.executarSqlUnico<IUsuario>(
-      `Insert into tb_usuario (tx_nome, tx_email, tx_senha, tx_username, nr_telefone, cd_tipouser) 
+      `Insert into ${this.tabela} (tx_nome, tx_email, tx_senha, tx_username, nr_telefone, cd_tipouser) 
             values ($1, $2, $3, $4, $5, $6) returning * ;`,
       [
         dados.tx_nome,
@@ -31,26 +33,22 @@ export class ProdutoRepository extends BancoDados<IUsuario> {
         1,
       ],
     );
-    if (!a) throw new Error("Nao existe");
+    if (!a) throw new Error("Não existe");
     return a;
   }
 
   async buscarPorId(id: number): Promise<IUsuario | null> {
-    // Busca um usuário específico pelo ID
     return await this.executarSqlUnico<IUsuario>(
-      "SELECT * FROM tb_usuario WHERE id_usuario = $1;",
+      `SELECT * FROM ${this.tabela} WHERE id_usuario = $1;`,
       [id],
     );
   }
 
-  //ProdutosInterface == parametros do front end
-  // IProduto == interfaca que tem os campos do banco de dados ( tx_descricao, cd_categoria)
   async cadastrarProduto(
     dados: Omit<ProdutosInterface, "id_produto">,
   ): Promise<IProduto> {
-    // Insere o usuário e retorna o registro criado
     const a = await this.executarSqlUnico<IProduto>(
-      `INSERT INTO public.tb_produto
+      `INSERT INTO ${this.tabela}
                     (cd_animal, cd_categoria, tx_nome, tx_descricao, vl_valor, nr_estoque)
                 VALUES($1, $2, $3, $4, $5,$6) returning *;
             ;`,
@@ -63,7 +61,7 @@ export class ProdutoRepository extends BancoDados<IUsuario> {
         dados.estoque,
       ],
     );
-    if (!a) throw new Error("Nao existe");
+    if (!a) throw new Error("Não existe");
     return a;
   }
 
@@ -71,18 +69,16 @@ export class ProdutoRepository extends BancoDados<IUsuario> {
     id: number,
     dados: Partial<Omit<IUsuario, "id_usuario">>,
   ): Promise<IUsuario | null> {
-    // Atualiza o nome do usuário
     const a = await this.executarSqlUnico<IUsuario>(
-      ` UPDATE tb_usuario SET tx_nome = '$2' WHERE id_usuario = $1;`,
+      ` UPDATE ${this.tabela} SET tx_nome = '$2' WHERE id_usuario = $1;`,
       [id, dados.tx_nome],
     );
     return a;
   }
 
   async deletar(id: number): Promise<boolean> {
-    // Remove o usuário
     const a = await this.executarSql<IUsuario>(
-      `delete from tb_usuario where id_usuario = $1`,
+      `delete from ${this.tabela} where id_produto = $1 returning *;`,
       [id],
     );
     return a.length > 0;

@@ -1,12 +1,12 @@
 import { Request, Response } from "express";
 import { LoginInterface } from "../interfaces/Login";
-import { AuthService } from "../services/AuthService";
+import { UsuarioService } from "../services/UsuarioService";
 import { CadastroInterface } from "../interfaces/Cadastro";
 import { respostaServidor } from "../util/RespostaServidor";
 import { EsqueciSenhaInterface } from "../interfaces/EsqueciSenha";
 
 export class AuthController {
-  constructor(private authService = new AuthService()) { }
+  constructor(private authService = new UsuarioService()) { }
 
   async login(req: Request, res: Response) {
     const { username, senha }: LoginInterface = req.body;

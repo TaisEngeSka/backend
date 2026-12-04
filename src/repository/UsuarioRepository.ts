@@ -4,35 +4,34 @@ import { BancoDados } from "./BancoDados";
 import { bancoDados } from "../database/pool";
 
 export class UsuarioRepository extends BancoDados<IUsuario> {
+    constructor(tabela: string) {
+        super(tabela);
+    }
 
     async validarNomeUsuario(username: string): Promise<boolean | null> {
         return await this.executarSqlUnico(
-            "select 1 from tb_usuario where upper(tx_username) = upper($1);",
+            `select 1 from ${this.tabela} where upper(tx_username) = upper($1) returning *;`,
             [username]
         );
     }
 
     async buscarTodos(): Promise<IUsuario[]> {
-        // Busca todos os usuários
         return await this.executarSql<IUsuario>(
-            "SELECT * FROM tb_usuario;",
+            `SELECT * FROM ${this.tabela};`,
             []
         );
     }
 
     async buscarPorId(id: number): Promise<IUsuario | null> {
-        // Busca um usuário específico pelo ID
         return await this.executarSqlUnico<IUsuario>(
-            "SELECT * FROM tb_usuario WHERE id_usuario = $1;",
+            `SELECT * FROM ${this.tabela} WHERE id_usuario = $1;`,
             [id]
         );
     }
 
     async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario> {
-
-        // Insere o usuário e retorna o registro criado
         const a = await this.executarSqlUnico<IUsuario>(
-            `Insert into tb_usuario (tx_nome, tx_email, tx_senha, tx_username, nr_telefone, cd_tipouser) 
+            `insert into ${this.tabela} (tx_nome, tx_email, tx_senha, tx_username, nr_telefone, cd_tipouser) 
             values ($1, $2, $3, $4, $5, $6) returning * ;`,
             [dados.tx_nome, dados.tx_email, dados.tx_senha, dados.tx_username, dados.nr_telefone, 1]
         );
@@ -44,9 +43,8 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         id: number,
         dados: Partial<Omit<IUsuario, "id_usuario">>,
     ): Promise<IUsuario | null> {
-        // Atualiza o nome do usuário
         const a = await this.executarSqlUnico<IUsuario>(
-            ` UPDATE tb_usuario SET tx_nome = '$2' WHERE id_usuario = $1;`,
+            `UPDATE ${this.tabela} SET tx_nome = '$2' WHERE id_usuario = $1;`,
             [id, dados.tx_nome]
         );
         return a;
@@ -54,12 +52,49 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
 
 
     async deletar(id: number): Promise<boolean> {
-        // Remove o usuário
         const a = await this.executarSql<IUsuario>(
-            `delete from tb_usuario where id_usuario = $1`,
+            `delete from ${this.tabela} where id_usuario = $1`,
             [id]
         );
         return a.length > 0;
     }
+
+    async buscarUsuarioNoBD(
+        username: string,
+        senha: string
+    ): Promise<RetornoLoginInterface | null> {
+        const { rows } = await bancoDados.query(
+            "SELECT id_usuario FROM tb_usuario WHERE tx_username = $1 AND tx_senha = $2;",
+            [username, senha]
+        );
+
+        if (rows.length > 0) {
+            return rows[0];
+        } else {
+            return null;
+        }
+
+    }
+
+    async vericarSeJaExiste(
+        username: string,
+        email: string,
+        telefone: number): Promise<boolean> {
+
+        const { rows } = await bancoDados.query(`
+            SELECT exists(
+                 select 1 
+                 FROM tb_usuario
+                 WHERE 
+                    tx_username = $1
+                    OR tx_email = $2 
+                    OR nr_telefone = $3
+                );`,
+            [username, email, telefone]);
+        return rows.length > 0;
+    }
+
+
 }
+
 
