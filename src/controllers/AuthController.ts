@@ -3,7 +3,6 @@ import { LoginInterface } from "../interfaces/Login";
 import { UsuarioService } from "../services/UsuarioService";
 import { CadastroInterface } from "../interfaces/Cadastro";
 import { respostaServidor } from "../util/RespostaServidor";
-import { EsqueciSenhaInterface } from "../interfaces/EsqueciSenha";
 
 export class AuthController {
   constructor(private authService = new UsuarioService()) { }
@@ -75,8 +74,8 @@ export class AuthController {
 
     return respostaServidor(res, respostaDoService, 200);
   }
-
-  async esqueciSenhaPassoI(req: Request, res: Response) {
+}
+  /* async esqueciSenhaPassoI(req: Request, res: Response) {
     const { email }: EsqueciSenhaInterface = req.body;
 
     if (!email) {
@@ -145,5 +144,5 @@ export class AuthController {
     }
 
     return respostaServidor(res, "Senha alterada com sucesso!", 200);
-  }
-}
+  }*/
+

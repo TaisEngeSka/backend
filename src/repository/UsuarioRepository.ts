@@ -24,16 +24,19 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
 
     async buscarPorId(id: number): Promise<IUsuario | null> {
         return await this.executarSqlUnico<IUsuario>(
-            `SELECT * FROM ${this.tabela} WHERE id_usuario = $1;`,
+            `SELECT * FROM ${this.tabela} WHERE id_${this.tabela} = $1;`,
             [id]
         );
     }
 
     async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario> {
         const a = await this.executarSqlUnico<IUsuario>(
-            `insert into ${this.tabela} (tx_nome, tx_email, tx_senha, tx_username, nr_telefone, cd_tipouser) 
+            `insert into ${this.tabela}
+                (cd_tipouser, tx_nome,tx_username, 
+                tx_senha, tx_email, nr_telefone) 
             values ($1, $2, $3, $4, $5, $6) returning * ;`,
-            [dados.tx_nome, dados.tx_email, dados.tx_senha, dados.tx_username, dados.nr_telefone, 1]
+            [dados.cd_tipouser, dados.tx_nome, dados.tx_username,
+            dados.tx_senha, dados.tx_email, dados.nr_telefone]
         );
         if (!a) throw new Error("Nao existe");
         return a;
@@ -49,7 +52,6 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         );
         return a;
     }
-
 
     async deletar(id: number): Promise<boolean> {
         const a = await this.executarSql<IUsuario>(
@@ -73,7 +75,6 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         } else {
             return null;
         }
-
     }
 
     async vericarSeJaExiste(

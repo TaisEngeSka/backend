@@ -3,7 +3,7 @@ export interface IProduto {
   cd_animal: number;
   cd_categoria: number;
   tx_nome: string;
-  tx_descricao: string;
+  tx_dscricao: string;
   vl_valor: number;
   nr_estoque:number;
 }
