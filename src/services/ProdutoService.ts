@@ -23,7 +23,7 @@ export class ProdutoService {
     return produto;
   }
 
-  cadastrarProduto(produto: IProduto): Promise<IProduto> {
-    return repository.salvar(produto);
+  cadastrarProduto(dados: IProduto): Promise<IProduto> {
+    return repository.salvar(dados);
   }
 }

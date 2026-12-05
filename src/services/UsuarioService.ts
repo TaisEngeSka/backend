@@ -25,12 +25,13 @@ export class UsuarioService {
     return { mensagem: "Usuário não encontrado!" };
   }
 
-  async efetuarCadastro({
+  async cadastrarUsuario({
     nome,
     username,
     senha,
     email,
     telefone,
+    tipouser
   }: CadastroInterface): Promise<string> {
 
     const usuarioJaExiste = await repository.vericarSeJaExiste(username, email, telefone);
@@ -40,9 +41,14 @@ export class UsuarioService {
 
     await repository.salvar(
         { tx_nome: nome, tx_username: username, tx_senha: senha, 
-          tx_email: email, nr_telefone: telefone });
+          tx_email: email, nr_telefone: telefone, cd_tipouser: tipouser });
     return "Cadastro realizado com sucesso!";
   }
+
+ async listarTiposConta(){
+  console.log("listando tipos de conta");
+  return await repository.listarTipos();
+ }
 }
   /*
   private codigoVerificacao = "123456";

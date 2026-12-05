@@ -1,7 +1,8 @@
 export interface CadastroInterface {
-    nome: string; // nome completo do usuário
-    username: string; // nome que aparece no perfil do usuário
+    nome: string; 
+    username: string;
     senha: string;
     email: string;
+    tipouser:number;
     telefone: number;
 }

@@ -2,6 +2,7 @@ import { RetornoLoginInterface } from "../interfaces/RetornoLogin";
 import { IUsuario } from "../model/iUsuario";
 import { BancoDados } from "./BancoDados";
 import { bancoDados } from "../database/pool";
+import { TipoContaInterface } from "../model/ITipoConta";
 
 export class UsuarioRepository extends BancoDados<IUsuario> {
     constructor(tabela: string) {
@@ -21,6 +22,11 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
             []
         );
     }
+    async listarTipos(): Promise<TipoContaInterface[]> {
+        return await this.executarSql<TipoContaInterface>(
+            `select id_tipouser as id, tx_descricao as nome from tb_tipouser;`
+        );
+    }
 
     async buscarPorId(id: number): Promise<IUsuario | null> {
         return await this.executarSqlUnico<IUsuario>(
@@ -38,7 +44,7 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
             [dados.cd_tipouser, dados.tx_nome, dados.tx_username,
             dados.tx_senha, dados.tx_email, dados.nr_telefone]
         );
-        if (!a) throw new Error("Nao existe");
+        if (!a) throw new Error("Não foi possível cadastrar o usuário");
         return a;
     }
 
@@ -46,9 +52,17 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         id: number,
         dados: Partial<Omit<IUsuario, "id_usuario">>,
     ): Promise<IUsuario | null> {
+
+
+
+        const buscar = await this.executarSqlUnico<IUsuario>(
+            `SELECT ID_USUARIO FROM ${this.tabela} WHERE id_usuario = $1;`,
+            [id]
+        );
+
         const a = await this.executarSqlUnico<IUsuario>(
             `UPDATE ${this.tabela} SET tx_nome = '$2' WHERE id_usuario = $1;`,
-            [id, dados.tx_nome]
+            [id, dados.tx_nome, buscar?.id_usuario]
         );
         return a;
     }

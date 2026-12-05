@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { respostaServidor } from "../util/RespostaServidor";
 import { ProdutoService } from "../services/ProdutoService";
-import { ProdutosInterface } from "../interfaces/ProdutosInterface";
+import { IProduto } from "../model/IProduto";
 
 const service = new ProdutoService();
 
@@ -39,15 +39,16 @@ export class ProdutoController {
       return respostaServidor(res, "O valor deve ser maior que zero", 400);
     }
 
-    const dados: ProdutosInterface = {
-      nome: nome,
-      codigoAnimal: codigoAnimal,
-      codigoCategoria: codigoCategoria,
-      estoque: estoque,
-      descricao: String(descricao),
-      valor: Number(valor),
+    const dados: IProduto = {
+      id_produto: 0,
+      cd_animal: codigoAnimal,
+      cd_categoria: codigoCategoria,
+      tx_nome: nome,
+      tx_dscricao: String(descricao),
+      vl_valor: Number(valor),
+      nr_estoque: estoque
     };
 
-    return respostaServidor(res, service.cadastrarProduto(dados), 200) 
+    return respostaServidor(res, service.cadastrarProduto(dados), 200)
   }
 }
