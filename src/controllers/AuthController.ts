@@ -64,7 +64,7 @@ export class AuthController {
       );
     }
 
-    const respostaDoService = this.authService.efetuarCadastro({
+    /*const respostaDoService = this.authService.efetuarCadastro({
       nome,
       email,
       senha,
@@ -73,8 +73,8 @@ export class AuthController {
     });
 
     return respostaServidor(res, respostaDoService, 200);
-  }
-}
+  }*/
+}}
   /* async esqueciSenhaPassoI(req: Request, res: Response) {
     const { email }: EsqueciSenhaInterface = req.body;
 
@@ -145,4 +145,3 @@ export class AuthController {
 
     return respostaServidor(res, "Senha alterada com sucesso!", 200);
   }*/
-

@@ -7,3 +7,4 @@ export interface IUsuario {
     tx_senha: string;
     nr_telefone: number;
 }
+

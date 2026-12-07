@@ -5,7 +5,6 @@ import { CadastroInterface } from "../interfaces/Cadastro";
 
 const service = new UsuarioService();
 
-// Lógica para cadastrar o usuário
 export class UsuarioController {
     async cadastrar(req: Request, res: Response) {
         const { nome, email, senha, username, telefone, tipoConta } = req.body;
@@ -14,7 +13,7 @@ export class UsuarioController {
             || senha != "" || email != null || email != "" || 
             telefone != null || telefone != "" || tipoConta != null || tipoConta != "" ) {
 
-            const varivel:CadastroInterface  = {
+            const varivel: CadastroInterface  = {
                 nome,
                 username,
                 senha,
@@ -23,9 +22,9 @@ export class UsuarioController {
                 tipouser: tipoConta
             }
 
-            return res.status(200).json(await service.cadastrarUsuario(varivel)); // sucesso
+            return res.status(200).json(await service.cadastrarUsuario(varivel));
         } else {
-            return res.status(400).json({ mensagem: "Informações inválidas." }); // erro
+            return res.status(400).json({ mensagem: "Informações inválidas." });
         }
     }
 
