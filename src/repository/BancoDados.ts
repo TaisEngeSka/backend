@@ -3,7 +3,7 @@ import { bancoDados } from "../database/pool";
 export interface IRepository<T> {
   buscarTodos(): Promise<T[]>;
   buscarPorId(id: number): Promise<T | null>;
-  salvar(dados: Omit<T, "id">): Promise<T>;
+  salvar(dados: Omit<T, "id">): Promise<T | null>;
   atualizar(id: number, dados: Partial<Omit<T, "id">>): Promise<T | null>;
   deletar(id: number): Promise<boolean>;
 }
@@ -17,7 +17,7 @@ export abstract class BancoDados<T> implements IRepository<T> {
     this.id = "id_" + tabela;
   }
 
-  abstract salvar(dados: Omit<T, "id">): Promise<T>;
+  abstract salvar(dados: Omit<T, "id">): Promise<T | null>;
   abstract atualizar(id: number, dados: Partial<Omit<T, "id">>): Promise<T | null>;
 
   async deletar(id: number): Promise<boolean> {
@@ -46,8 +46,19 @@ export abstract class BancoDados<T> implements IRepository<T> {
   }
 
   protected async executarSql<R = T>(sql: string, params: unknown[] = []): Promise<R[]> {
-    const { rows } = await bancoDados.query(sql, params);
-    return rows as R[];
+
+    try {
+      const { rows } = await bancoDados.query(sql, params);
+      return rows as R[];
+
+    } catch (error) {
+      console.log("Erro ao executar SQL:", error);
+      console.log("SQL:", sql);
+      console.log("Parâmetros:", params);
+      throw error;
+    }
+
+
   }
 
   protected async executarSqlUnico<R = T>(sql: string, params: unknown[] = []): Promise<R | null> {

@@ -3,7 +3,6 @@ import { IUsuario } from "../model/iUsuario";
 import { BancoDados } from "./BancoDados";
 import { bancoDados } from "../database/pool";
 import { TipoContaInterface } from "../model/ITipoConta";
-import { CadastroRespostaInterface } from "../interfaces/Cadastro";
 
 export class UsuarioRepository extends BancoDados<IUsuario> {
     constructor(tabela: string) {
@@ -36,24 +35,17 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         );
     }
 
-    async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario>  {
-        const a: IUsuario | null = await this.executarSqlUnico<IUsuario>(
+    async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario | null>  {
+        const a = await this.executarSqlUnico<IUsuario>(
             `insert into ${this.tabela}
                 (cd_tipouser, tx_nome,tx_username, 
                 tx_senha, tx_email, nr_telefone) 
             values ($1, $2, $3, $4, $5, $6) returning * ;`,
             [dados.cd_tipouser, dados.tx_nome, dados.tx_username,
             dados.tx_senha, dados.tx_email, dados.nr_telefone]
-        );
-        const retorno: CadastroRespostaInterface = a ? {
-            sucesso: true,
-            mensagem: "Usuário cadastrado com sucesso"
-        } : {
-            sucesso: false,
-            mensagem: "Não foi possível cadastrar o usuário"
-        };
+        )
 
-        return retorno as unknown as IUsuario;
+        return a;
     }
 
     async atualizar(
@@ -98,9 +90,7 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
     }
 
     async vericarSeJaExiste(
-        username: string,
-        email: string,
-        telefone: number): Promise<boolean> {
+        username: string): Promise<boolean> {
 
         const { rows } = await bancoDados.query(`
             SELECT exists(
@@ -108,11 +98,10 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
                  FROM tb_usuario
                  WHERE 
                     tx_username = $1
-                    OR tx_email = $2 
-                    OR nr_telefone = $3
                 );`,
-            [username, email, telefone]);
-        return rows.length > 0;
+            [username]);
+
+        return rows[0].exists === true;
     }
 
 

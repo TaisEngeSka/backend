@@ -16,4 +16,5 @@ export interface TipoContaInterface {
 export interface CadastroRespostaInterface {
     sucesso: boolean;
     mensagem: string;
+    token?: string;
 }

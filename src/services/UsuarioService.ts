@@ -1,10 +1,10 @@
 import { LoginInterface } from "../interfaces/Login";
-import { CadastroInterface } from "../interfaces/Cadastro";
+import { CadastroInterface, CadastroRespostaInterface } from "../interfaces/Cadastro";
 import { gerarToken } from "../jwt/jwt";
 import { RetornoLoginInterface } from "../interfaces/RetornoLogin";
 import { UsuarioRepository } from "../repository/UsuarioRepository";
 
-const repository = new UsuarioRepository("tb_usuario");
+const repository = new UsuarioRepository("usuario");
 
 export class UsuarioService {
 
@@ -32,65 +32,79 @@ export class UsuarioService {
     email,
     telefone,
     tipouser
-  }: CadastroInterface): Promise<string> {
+  }: CadastroInterface): Promise<CadastroRespostaInterface> {
 
-    const usuarioJaExiste = await repository.vericarSeJaExiste(username, email, telefone);
+    let resposta: CadastroRespostaInterface = {
+      sucesso: false,
+      mensagem: "Usuário já cadastrado!"
+    };
+
+    const usuarioJaExiste = await repository.vericarSeJaExiste(username);
+
     if (usuarioJaExiste) {
-      return "Usuário já cadastrado!";
+      return resposta;
     }
 
-    await repository.salvar(
-        { tx_nome: nome, tx_username: username, tx_senha: senha, 
-          tx_email: email, nr_telefone: telefone, cd_tipouser: tipouser });
-    return "Cadastro realizado com sucesso!";
+    const usuario = await repository.salvar(
+      {
+        tx_nome: nome, tx_username: username, tx_senha: senha,
+        tx_email: email, nr_telefone: telefone, cd_tipouser: tipouser
+      });
+
+   
+    return {
+      sucesso: usuario?.id_usuario ? true : false,
+      mensagem: usuario?.id_usuario ? "Usuário cadastrado com sucesso!" : "Erro ao cadastrar usuário!",
+      token: usuario?.id_usuario ? gerarToken(usuario.id_usuario) : undefined
+    };
   }
 
- async listarTiposConta(){
-  return await repository.listarTipos();
- }
+  async listarTiposConta() {
+    return await repository.listarTipos();
+  }
 }
-  /*
-  private codigoVerificacao = "123456";
+/*
+private codigoVerificacao = "123456";
 
-  esqueciSenhaPassoI(email: string): boolean {
-    const emailEncontrado = cadastros.some(
-      (cadastro) => cadastro.email === email
-    );
+esqueciSenhaPassoI(email: string): boolean {
+  const emailEncontrado = cadastros.some(
+    (cadastro) => cadastro.email === email
+  );
 
-    return emailEncontrado;
+  return emailEncontrado;
+}
+
+esqueciSenhaPassoII(email: string, codigoVer: string): boolean {
+  const emailEncontrado = cadastros.some(
+    (cadastro) => cadastro.email === email
+  );
+
+  const codigoValido = codigoVer === this.codigoVerificacao;
+
+  return emailEncontrado && codigoValido;
+}
+
+esqueciSenhaPassoIII(
+  email: string,
+  codigoVer: string,
+  novaSenha: string
+): boolean {
+  const codigoValido = codigoVer === this.codigoVerificacao;
+
+  if (!codigoValido) {
+    return false;
   }
 
-  esqueciSenhaPassoII(email: string, codigoVer: string): boolean {
-    const emailEncontrado = cadastros.some(
-      (cadastro) => cadastro.email === email
-    );
+  const usuarioEncontrado = cadastros.find(
+    (cadastro) => cadastro.email === email
+  );
 
-    const codigoValido = codigoVer === this.codigoVerificacao;
-
-    return emailEncontrado && codigoValido;
+  if (!usuarioEncontrado) {
+    return false;
   }
 
-  esqueciSenhaPassoIII(
-    email: string,
-    codigoVer: string,
-    novaSenha: string
-  ): boolean {
-    const codigoValido = codigoVer === this.codigoVerificacao;
+  usuarioEncontrado.senha = novaSenha;
 
-    if (!codigoValido) {
-      return false;
-    }
-
-    const usuarioEncontrado = cadastros.find(
-      (cadastro) => cadastro.email === email
-    );
-
-    if (!usuarioEncontrado) {
-      return false;
-    }
-
-    usuarioEncontrado.senha = novaSenha;
-
-    return true;
-  }*/
+  return true;
+}*/
 
