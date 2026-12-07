@@ -46,7 +46,6 @@ export class UsuarioService {
   }
 
  async listarTiposConta(){
-  console.log("listando tipos de conta");
   return await repository.listarTipos();
  }
 }

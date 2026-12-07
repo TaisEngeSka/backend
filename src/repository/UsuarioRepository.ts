@@ -3,6 +3,7 @@ import { IUsuario } from "../model/iUsuario";
 import { BancoDados } from "./BancoDados";
 import { bancoDados } from "../database/pool";
 import { TipoContaInterface } from "../model/ITipoConta";
+import { CadastroRespostaInterface } from "../interfaces/Cadastro";
 
 export class UsuarioRepository extends BancoDados<IUsuario> {
     constructor(tabela: string) {
@@ -35,8 +36,8 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         );
     }
 
-    async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario> {
-        const a = await this.executarSqlUnico<IUsuario>(
+    async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario>  {
+        const a: IUsuario | null = await this.executarSqlUnico<IUsuario>(
             `insert into ${this.tabela}
                 (cd_tipouser, tx_nome,tx_username, 
                 tx_senha, tx_email, nr_telefone) 
@@ -44,16 +45,21 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
             [dados.cd_tipouser, dados.tx_nome, dados.tx_username,
             dados.tx_senha, dados.tx_email, dados.nr_telefone]
         );
-        if (!a) throw new Error("Não foi possível cadastrar o usuário");
-        return a;
+        const retorno: CadastroRespostaInterface = a ? {
+            sucesso: true,
+            mensagem: "Usuário cadastrado com sucesso"
+        } : {
+            sucesso: false,
+            mensagem: "Não foi possível cadastrar o usuário"
+        };
+
+        return retorno as unknown as IUsuario;
     }
 
     async atualizar(
         id: number,
         dados: Partial<Omit<IUsuario, "id_usuario">>,
     ): Promise<IUsuario | null> {
-
-
 
         const buscar = await this.executarSqlUnico<IUsuario>(
             `SELECT ID_USUARIO FROM ${this.tabela} WHERE id_usuario = $1;`,
