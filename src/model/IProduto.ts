@@ -6,4 +6,5 @@ export interface IProduto {
   tx_dscricao: string;
   vl_valor: number;
   nr_estoque:number;
+  mensagem?: string;
 }

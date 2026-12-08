@@ -11,11 +11,10 @@ export class ProdutoService {
     return a;
   }
 
-  //retorna o produto da pesquisa, se nao existir retorna vazio
   async buscarProdutosPesquisa(pesquisa: string): Promise<IProduto[]> {
     const produto = await repository.buscarPorNome(pesquisa);
     if (!produto) {
-      return [];
+      return [ { mensagem: "Nenhum produto encontrado com o nome informado" } as IProduto ];
     }
     return produto;
   }

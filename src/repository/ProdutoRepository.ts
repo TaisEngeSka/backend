@@ -29,10 +29,11 @@ export class ProdutoRepository extends BancoDados<IProduto> {
 
    async buscarPorNome(tx_nome: string): Promise<IProduto[] | null> {
     return await this.executarSql<IProduto>(
-      `SELECT * FROM ${this.tabela} WHERE upper(tx_nome) like upper($1);`,
-      [tx_nome]
+      `SELECT * FROM ${this.tabela} 
+       WHERE upper(tx_nome) ILIKE upper($1);`,
+      [`%${tx_nome}%`]
     );
-  }
+}
 
   async salvar (dados: Omit<IProduto, "id_produto">): Promise<IProduto> {
     const a = await this.executarSqlUnico<IProduto>(
