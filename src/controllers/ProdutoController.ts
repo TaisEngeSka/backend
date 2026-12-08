@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { respostaServidor } from "../util/RespostaServidor";
 import { ProdutoService } from "../services/ProdutoService";
-import { ProdutosInterface } from "../interfaces/ProdutosInterface";
+import { IProduto } from "../model/IProduto";
 
 const service = new ProdutoService();
 
@@ -14,18 +14,19 @@ export class ProdutoController {
     const { pesquisa } = req.query;
 
     if (pesquisa == null || pesquisa == "") {
-      return respostaServidor(res, service.buscarProdutos(), 200);
+      const a =  await service.buscarProdutos()
+
+      console.log(a);
+      return  res.status(200).json(a);
     }
 
-    return respostaServidor(
-      res,
+    return await res.status(200).json(
       service.buscarProdutosPesquisa(pesquisa as string),
-      200
     );
   }
 
   async cadastrarProduto(req: Request, res: Response) {
-    const { descricao, valor } = req.body;
+    const { descricao, valor, nome, codigoAnimal, codigoCategoria, estoque } = req.body;
 
     if (!descricao || !valor) {
       return respostaServidor(
@@ -35,16 +36,20 @@ export class ProdutoController {
       );
     }
 
-    const dados: ProdutosInterface = {
-      nomeImg: String(req.body.nomeImg) || "",
-      descricao: String(descricao),
-      valor: Number(valor),
-    };
-
-    if (dados.valor <= 0) {
+    if (valor <= 0) {
       return respostaServidor(res, "O valor deve ser maior que zero", 400);
     }
 
-    return respostaServidor(res, service.cadastrarProduto(dados), 200);
+    const dados: IProduto = {
+      id_produto: 0,
+      cd_animal: codigoAnimal,
+      cd_categoria: codigoCategoria,
+      tx_nome: nome,
+      tx_dscricao: String(descricao),
+      vl_valor: Number(valor),
+      nr_estoque: estoque
+    };
+
+    return respostaServidor(res, service.cadastrarProduto(dados), 200)
   }
 }
