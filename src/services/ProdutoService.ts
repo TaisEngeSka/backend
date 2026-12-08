@@ -8,9 +8,7 @@ const repository = new ProdutoRepository("produto");
 export class ProdutoService {
   async buscarProdutos(): Promise<IProduto[]> {
     const a = await repository.buscarTodos();
-
     return a;
-
   }
 
   //retorna o produto da pesquisa, se nao existir retorna vazio
@@ -19,7 +17,6 @@ export class ProdutoService {
     if (!produto) {
       return [];
     }
-
     return produto;
   }
 

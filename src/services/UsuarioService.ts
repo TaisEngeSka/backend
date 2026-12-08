@@ -9,14 +9,11 @@ const repository = new UsuarioRepository("usuario");
 export class UsuarioService {
 
   async login({ username, senha }: LoginInterface) {
-
     const retorno: RetornoLoginInterface | null =
       await repository.buscarUsuarioNoBD(username, senha);
 
     if (retorno !== null) {
-
       const token = gerarToken(retorno.id);
-
       return {
         sucesso: true,
         mensagem: "Login realizado com sucesso!",

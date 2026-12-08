@@ -15,8 +15,6 @@ export class ProdutoController {
 
     if (pesquisa == null || pesquisa == "") {
       const a =  await service.buscarProdutos()
-
-      console.log(a);
       return  res.status(200).json(a);
     }
 

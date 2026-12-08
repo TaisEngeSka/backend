@@ -32,7 +32,6 @@ export class UsuarioController {
         const { username, senha }: LoginInterface = req.body;
 
         if (username != null || username != "" || senha != null || senha != "") {
-
             var variavel = {
                 username,
                 senha

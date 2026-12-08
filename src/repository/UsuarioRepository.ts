@@ -85,7 +85,7 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
             [username, senha]
         );
 
-        if (rows.length > 0) {
+        if (rows[0].exists === true) {
             return rows[0];
         } else {
             return null;
