@@ -1,30 +1,26 @@
-import { produtos } from "../data/Mock";
 import { ProdutosInterface } from "../interfaces/ProdutosInterface";
+import { IProduto } from "../model/IProduto";
+import { ProdutoRepository } from "../repository/ProdutoRepository";
+
+const repository = new ProdutoRepository("produto");
+
 
 export class ProdutoService {
-    buscarProdutos(): ProdutosInterface[] {
-        return produtos;
+  async buscarProdutos(): Promise<IProduto[]> {
+    const a = await repository.buscarTodos();
+    return a;
+  }
+
+  //retorna o produto da pesquisa, se nao existir retorna vazio
+  async buscarProdutosPesquisa(pesquisa: string): Promise<IProduto[]> {
+    const produto = await repository.buscarPorNome(pesquisa);
+    if (!produto) {
+      return [];
     }
+    return produto;
+  }
 
-    buscarProdutosPesquisa(pesquisa: string): ProdutosInterface[] {
-
-        let encontreiProduto: ProdutosInterface | null = null;
-        for (let i of produtos) {
-            if (i.descricao === pesquisa) {
-                encontreiProduto = i;
-            }
-        }
-
-        if (!encontreiProduto) {
-            return [];
-        }
-
-        return [encontreiProduto];
-    }
-
-    cadastrarProduto(produto: ProdutosInterface): string {
-        produtos.push(produto);
-
-        return "Produto cadastrado com sucesso!";
-    }
+  cadastrarProduto(dados: IProduto): Promise<IProduto> {
+    return repository.salvar(dados);
+  }
 }

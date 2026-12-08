@@ -1,12 +1,11 @@
 import { Request, Response } from "express";
 import { LoginInterface } from "../interfaces/Login";
-import { AuthService } from "../services/AuthService";
+import { UsuarioService } from "../services/UsuarioService";
 import { CadastroInterface } from "../interfaces/Cadastro";
 import { respostaServidor } from "../util/RespostaServidor";
-import { EsqueciSenhaInterface } from "../interfaces/EsqueciSenha";
 
 export class AuthController {
-  constructor(private authService = new AuthService()) {}
+  constructor(private authService = new UsuarioService()) { }
 
   async login(req: Request, res: Response) {
     const { username, senha }: LoginInterface = req.body;
@@ -65,7 +64,7 @@ export class AuthController {
       );
     }
 
-    const respostaDoService = this.authService.efetuarCadastro({
+    /*const respostaDoService = this.authService.efetuarCadastro({
       nome,
       email,
       senha,
@@ -73,14 +72,10 @@ export class AuthController {
       telefone,
     });
 
-    if (respostaDoService !== "Cadastro realizado com sucesso!") {
-      return respostaServidor(res, respostaDoService, 400);
-    }
-
     return respostaServidor(res, respostaDoService, 200);
-  }
-
-  async esqueciSenhaPassoI(req: Request, res: Response) {
+  }*/
+}}
+  /* async esqueciSenhaPassoI(req: Request, res: Response) {
     const { email }: EsqueciSenhaInterface = req.body;
 
     if (!email) {
@@ -149,5 +144,4 @@ export class AuthController {
     }
 
     return respostaServidor(res, "Senha alterada com sucesso!", 200);
-  }
-}
+  }*/
