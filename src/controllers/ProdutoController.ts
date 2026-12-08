@@ -6,21 +6,14 @@ import { IProduto } from "../model/IProduto";
 const service = new ProdutoService();
 
 export class ProdutoController {
-  async buscarProdutos(req: Request, res: Response) {
-    return respostaServidor(res, service.buscarProdutos(), 200);
-  }
-
   async buscarProdutosPesquisa(req: Request, res: Response) {
     const { pesquisa } = req.query;
 
     if (pesquisa == null || pesquisa == "") {
-      const a =  await service.buscarProdutos()
-      return  res.status(200).json(a);
+      const a = await service.buscarProdutos()
+      return res.status(200).json(a);
     }
-
-    return await res.status(200).json(
-      service.buscarProdutosPesquisa(pesquisa as string),
-    );
+    return res.status(200).json(await service.buscarProdutosPesquisa(pesquisa as string));
   }
 
   async cadastrarProduto(req: Request, res: Response) {
