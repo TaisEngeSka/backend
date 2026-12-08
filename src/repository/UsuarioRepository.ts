@@ -78,7 +78,10 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         senha: string
     ): Promise<RetornoLoginInterface | null> {
         const { rows } = await bancoDados.query(
-            "SELECT id_usuario FROM tb_usuario WHERE tx_username = $1 AND tx_senha = $2;",
+            `select exists(
+                SELECT 1 FROM ${this.tabela} 
+                WHERE tx_username = $1 AND tx_senha = $2
+            );`,
             [username, senha]
         );
 

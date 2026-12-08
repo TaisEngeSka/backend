@@ -18,11 +18,12 @@ export class UsuarioService {
       const token = gerarToken(retorno.id);
 
       return {
+        sucesso: true,
         mensagem: "Login realizado com sucesso!",
         token: token
       };
     }
-    return { mensagem: "Usuário não encontrado!" };
+    return { sucesso: false, mensagem: "Usuário não encontrado!" };
   }
 
   async cadastrarUsuario({
@@ -51,7 +52,7 @@ export class UsuarioService {
         tx_email: email, nr_telefone: telefone, cd_tipouser: tipouser
       });
 
-   
+
     return {
       sucesso: usuario?.id_usuario ? true : false,
       mensagem: usuario?.id_usuario ? "Usuário cadastrado com sucesso!" : "Erro ao cadastrar usuário!",
