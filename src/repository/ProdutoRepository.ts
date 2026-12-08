@@ -1,3 +1,4 @@
+import { animalaApropriado, categoriaInterface } from "../interfaces/cadastroProdutoBack";
 import { IProduto } from "../model/IProduto";
 import { BancoDados } from "./BancoDados";
 
@@ -66,4 +67,16 @@ export class ProdutoRepository extends BancoDados<IProduto> {
     );
     return a.length > 0;
   }
+
+  async buscarAnimais(): Promise<animalaApropriado[]> {
+          return await this.executarSql<animalaApropriado>(
+              `select id_animal as id, tx_descricao as descricao from tb_animal;`
+          );
+      }
+
+      async buscarCategorias(): Promise<categoriaInterface[]> {
+          return await this.executarSql<categoriaInterface>(
+              `select id_categoriaproduto as id, tx_categoria as categoria from tb_categoriaproduto;`
+          );
+      }
 }

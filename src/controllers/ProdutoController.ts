@@ -43,4 +43,24 @@ export class ProdutoController {
 
     return respostaServidor(res, service.cadastrarProduto(dados), 200)
   }
+
+  async buscarAnimal(req: Request, res: Response) {
+    try {
+      const animais = await service.buscarAnimais();
+      return res.status(200).json(animais);
+    } catch (error) {
+      console.error("Erro ao buscar animais:", error);
+      return res.status(500).json({ mensagem: "Erro ao buscar animais." });
+    }
+  }
+
+  async buscarCategorias(req: Request, res: Response) {
+    try {
+      const categorias = await service.buscarCategorias();
+      return res.status(200).json(categorias);
+    } catch (error) {
+      console.error("Erro ao buscar categorias:", error);
+      return res.status(500).json({ mensagem: "Erro ao buscar categorias." });
+    }
+  }
 }

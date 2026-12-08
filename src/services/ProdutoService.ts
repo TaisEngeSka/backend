@@ -22,4 +22,11 @@ export class ProdutoService {
   cadastrarProduto(dados: IProduto): Promise<IProduto> {
     return repository.salvar(dados);
   }
+
+    async buscarAnimais() {
+    return await repository.buscarAnimais();
+  }
+  async buscarCategorias() {
+    return await repository.buscarCategorias();
+  }
 }
