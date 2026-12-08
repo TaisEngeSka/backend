@@ -14,6 +14,7 @@ export class ProdutoRepository extends BancoDados<IProduto> {
   }
 
   async buscarTodos(): Promise<IProduto[]> {
+    console.log("buscando todos os produtos "+ "SELECT * FROM " + this.tabela + ";");
     return await this.executarSql<IProduto>(
       `SELECT * FROM ${this.tabela};`,
       []

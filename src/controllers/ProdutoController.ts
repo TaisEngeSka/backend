@@ -14,13 +14,14 @@ export class ProdutoController {
     const { pesquisa } = req.query;
 
     if (pesquisa == null || pesquisa == "") {
-      return respostaServidor(res, service.buscarProdutos(), 200);
+      const a =  await service.buscarProdutos()
+
+      console.log(a);
+      return  res.status(200).json(a);
     }
 
-    return respostaServidor(
-      res,
+    return await res.status(200).json(
       service.buscarProdutosPesquisa(pesquisa as string),
-      200
     );
   }
 
