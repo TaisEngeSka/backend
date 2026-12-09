@@ -43,9 +43,16 @@ export class ProdutoService {
     return await repository.buscarCategorias();
   }
 
- async excluir(id: number){
-      return await repository.deletar(id);
+  async excluir(id: number) {
+    return await repository.deletar(id);
+  }
 
- }
-  
+  async buscarProdutosId(id: number): Promise<IProduto[]> {
+    const produto = await repository.buscarPorId(id);
+    return produto ? [produto] : [];
+  }
+
+  async editarProduto(id: number) {
+    return await repository.deletar(id);
+  }
 }

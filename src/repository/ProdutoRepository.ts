@@ -22,11 +22,11 @@ export class ProdutoRepository extends BancoDados<IProduto> {
   }
 
   async buscarPorId(id: number): Promise<IProduto | null> {
-    return await this.executarSqlUnico<IProduto>(
-      `SELECT * FROM ${this.tabela} WHERE id_${this.tabela} = $1;`,
-      [id]
-    );
-  }
+  return await this.executarSqlUnico<IProduto>(
+    `SELECT * FROM ${this.tabela} WHERE id_produto = $1;`,
+    [id]
+  );
+}
 
    async buscarPorNome(tx_nome: string): Promise<IProduto[] | null> {
     return await this.executarSql<IProduto>(

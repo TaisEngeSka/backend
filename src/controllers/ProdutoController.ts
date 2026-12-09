@@ -70,4 +70,17 @@ export class ProdutoController {
     return res.status(200).json(await service.excluir(Number(id_produto)));
 
   }
+
+  async buscarProdutosId(req: Request, res: Response) {
+    const id = Number(req.query.id_produto);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ mensagem: "Envie um ID de produto válido." });
+    }
+
+    return res.status(200).json(await service.buscarProdutosId(id));
+  }
+
+
+  async editarProduto(req: Request, res: Response) { }
 }
