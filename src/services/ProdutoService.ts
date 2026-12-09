@@ -1,3 +1,4 @@
+import { ResProdutoInterface } from "../interfaces/cadastroProdutoBack";
 import { ProdutosInterface } from "../interfaces/ProdutosInterface";
 import { IProduto } from "../model/IProduto";
 import { ProdutoRepository } from "../repository/ProdutoRepository";
@@ -14,19 +15,37 @@ export class ProdutoService {
   async buscarProdutosPesquisa(pesquisa: string): Promise<IProduto[]> {
     const produto = await repository.buscarPorNome(pesquisa);
     if (!produto) {
-      return [ { mensagem: "Nenhum produto encontrado com o nome informado" } as IProduto ];
+      return [{ mensagem: "Nenhum produto encontrado com o nome informado" } as IProduto];
     }
     return produto;
   }
 
-  cadastrarProduto(dados: IProduto): Promise<IProduto> {
-    return repository.salvar(dados);
+  async cadastrarProduto(dados: IProduto): Promise<ResProdutoInterface> {
+    const produto = await repository.salvar(dados);
+
+    let retorno: ResProdutoInterface = {
+      sucesso: false,
+      mensagem: "Produto não cadastrado"
+    }
+
+    if (produto != null && produto != undefined) {
+      retorno.sucesso = true;
+      retorno.mensagem = "";
+    }
+
+    return retorno;
   }
 
-    async buscarAnimais() {
+  async buscarAnimais() {
     return await repository.buscarAnimais();
   }
   async buscarCategorias() {
     return await repository.buscarCategorias();
   }
+
+ async excluir(id: number){
+      return await repository.deletar(id);
+
+ }
+  
 }

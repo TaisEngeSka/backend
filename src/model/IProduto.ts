@@ -1,5 +1,5 @@
 export interface IProduto {
-  id_produto: number;
+  id_produto?: number;
   cd_animal: number;
   cd_categoria: number;
   tx_nome: string;
