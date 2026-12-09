@@ -82,5 +82,24 @@ export class ProdutoController {
   }
 
 
-  async editarProduto(req: Request, res: Response) { }
+  async editarProduto(req: Request, res: Response) {
+    const id = Number(req.params.id_produto);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ sucesso: false, mensagem: "ID inválido." });
+    }
+
+    try {
+      const produto = await service.editarProduto(id, req.body);
+
+      if (!produto) {
+        return res.status(404).json({ sucesso: false, mensagem: "Produto não encontrado." });
+      }
+
+      return res.status(200).json({ sucesso: true, produto });
+    } catch (erro) {
+      console.error("Erro ao editar produto:", erro);
+      return res.status(500).json({ sucesso: false, mensagem: "Erro ao atualizar produto." });
+    }
+  }
 }

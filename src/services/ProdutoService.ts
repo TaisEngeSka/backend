@@ -52,7 +52,10 @@ export class ProdutoService {
     return produto ? [produto] : [];
   }
 
-  async editarProduto(id: number) {
-    return await repository.deletar(id);
+  async editarProduto(
+    id: number,
+    dados: Partial<Omit<IProduto, "id_produto">>
+  ): Promise<IProduto | null> {
+    return repository.atualizar(id, dados);
   }
 }
