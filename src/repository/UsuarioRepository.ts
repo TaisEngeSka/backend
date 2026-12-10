@@ -35,7 +35,7 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
         );
     }
 
-    async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario | null>  {
+    async salvar(dados: Omit<IUsuario, "id_usuario">): Promise<IUsuario | null> {
         const a = await this.executarSqlUnico<IUsuario>(
             `insert into ${this.tabela}
                 (cd_tipouser, tx_nome,tx_username, 
@@ -106,8 +106,6 @@ export class UsuarioRepository extends BancoDados<IUsuario> {
 
         return rows[0].exists === true;
     }
-
-
 }
 
 

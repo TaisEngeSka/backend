@@ -1,8 +1,10 @@
 import { Request, Response } from "express";
-import { respostaServidor } from "../util/RespostaServidor";
 import { ProdutoService } from "../services/ProdutoService";
 import { IProduto } from "../model/IProduto";
-import { TipoClienteEnum } from "../enum/TipoClienteEnum";
+
+// a implementar 
+//import { TipoClienteEnum } from "../enum/TipoClienteEnum";
+// if (!codigoUsuario && usuario.tipo !== TipoClienteEnum.ADMINISTRADOR) {    }
 
 const service = new ProdutoService();
 
@@ -16,8 +18,6 @@ export class ProdutoController {
     }
     return res.status(200).json(await service.buscarProdutosPesquisa(pesquisa as string));
   }
-
-  // if (!codigoUsuario && usuario.tipo !== TipoClienteEnum.ADMINISTRADOR) {    }
 
   async cadastrarProduto(req: Request, res: Response) {
     const { cd_animal, cd_categoria, tx_nome, tx_dscricao, vl_valor, nr_estoque } = req.body;
