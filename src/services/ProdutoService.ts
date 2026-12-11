@@ -1,10 +1,8 @@
 import { ResProdutoInterface } from "../interfaces/cadastroProdutoBack";
-import { ProdutosInterface } from "../interfaces/ProdutosInterface";
 import { IProduto } from "../model/IProduto";
 import { ProdutoRepository } from "../repository/ProdutoRepository";
 
 const repository = new ProdutoRepository("produto");
-
 
 export class ProdutoService {
   async buscarProdutos(): Promise<IProduto[]> {

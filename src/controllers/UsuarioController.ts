@@ -2,8 +2,10 @@ import { Request, Response } from "express";
 import { UsuarioService } from "../services/UsuarioService";
 import { LoginInterface } from "../interfaces/Login";
 import { CadastroInterface } from "../interfaces/Cadastro";
+import { StatusHttpEnum } from "../enum/StatusHttpEnum";
 
 const service = new UsuarioService();
+const enu=StatusHttpEnum;
 
 export class UsuarioController {
     async cadastrar(req: Request, res: Response) {
@@ -22,9 +24,9 @@ export class UsuarioController {
                 tipouser: tipoConta
             }
 
-            return res.status(200).json(await service.cadastrarUsuario(varivel));
+            return res.status(enu.SUCESSO).json(await service.cadastrarUsuario(varivel));
         } else {
-            return res.status(400).json({ mensagem: "Informações inválidas." });
+            return res.status(enu.FALTA_INFORMACAO).json({ mensagem: "Informações inválidas." });
         }
     }
 
@@ -36,19 +38,19 @@ export class UsuarioController {
                 username,
                 senha
             }
-            return res.status(200).json(await service.login(variavel));
+            return res.status(enu.SUCESSO).json(await service.login(variavel));
         } else {
-            return res.status(400).json({ mensagem: "Informações inválidas." });
+            return res.status(enu.FALTA_INFORMACAO).json({ mensagem: "Informações inválidas." });
         }
     }
 
     async tipoContaListar(req: Request, res: Response) {
         try {
             const tiposConta = await service.listarTiposConta();
-            return res.status(200).json(tiposConta);
+            return res.status(enu.SUCESSO).json(tiposConta);
         } catch (error) {
             console.error("Erro ao listar tipos de conta:", error);
-            return res.status(500).json({ mensagem: "Erro ao listar tipos de conta." });
+            return res.status(enu.FALHA).json({ mensagem: "Erro ao listar tipos de conta." });
         }
     }
 }
